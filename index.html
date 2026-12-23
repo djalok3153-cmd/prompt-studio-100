@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11101b"><meta name="description" content="Free offline-friendly AI image prompt maker with 99 unique styles.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icon-192.png">
+<title>Prompt Studio 100</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span>PROMPT <b>STUDIO</b><small>100 STYLE PROMPT MAKER</small></span></a><div class="top-actions"><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">☼</button><button id="installBtn" class="install-btn" hidden>Install app</button></div></header>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">✦ CREATIVE PROMPT WORKSPACE</span><h1>Turn your ideas into<br><em>beautiful prompts.</em></h1><p>Choose a style, customize your scene, and create a ready-to-copy image prompt — free.</p><div class="hero-stats"><span><b>99</b> unique styles</span><span><b>100%</b> free</span><span><b>Offline</b> ready</span></div></div><div class="hero-orb"><div class="orb-inner">✧</div><span class="orb-tag">IMAGINE<br>ANYTHING</span></div></section>
+<nav class="tabs"><button class="tab active" data-tab="maker">✦ Prompt Maker</button><button class="tab" data-tab="styles">▦ Explore Styles</button><button class="tab" data-tab="saved">♡ Favorites <span id="favCount" class="count">0</span></button><button class="tab" data-tab="history">◷ History</button></nav>
+<main>
+<section id="makerPanel" class="panel">
+<div class="section-head"><div><span class="eyebrow">YOUR CREATIVE BRIEF</span><h2>Build your prompt</h2><p>Fill in as much or as little as you like.</p></div><span class="step-pill">01 / CREATE</span></div>
+<div class="maker-grid"><div class="form-card">
+<label class="field-label" for="styleSelect">01 — Choose a style</label><select id="styleSelect"></select>
+<label class="field-label" for="subject">02 — What is in the image?</label><textarea id="subject" rows="2" placeholder="e.g. A young man standing beside a motorcycle"></textarea>
+<div class="two-col"><div><label class="field-label" for="outfit">03 — Outfit / details</label><input id="outfit" placeholder="e.g. black panjabi, white trousers"></div><div><label class="field-label" for="background">04 — Background</label><input id="background" placeholder="e.g. lush green garden"></div></div>
+<div class="two-col"><div><label class="field-label" for="lighting">05 — Lighting</label><select id="lighting"><option>Natural soft light</option><option>Golden hour sunlight</option><option>Soft studio lighting</option><option>Dramatic cinematic lighting</option><option>Neon lighting</option><option>Blue hour lighting</option><option>Backlit glow</option><option>Volumetric light rays</option></select></div><div><label class="field-label" for="camera">06 — Camera angle</label><select id="camera"><option>Eye-level shot</option><option>Wide shot</option><option>Close-up portrait</option><option>Full-body shot</option><option>Low-angle shot</option><option>High-angle shot</option><option>Top-down view</option><option>Three-quarter view</option></select></div></div>
+<div class="two-col"><div><label class="field-label" for="pose">07 — Pose / composition</label><input id="pose" placeholder="e.g. relaxed confident pose"></div><div><label class="field-label" for="ratio">08 — Aspect ratio</label><select id="ratio"><option value="9:16">9:16 — TikTok / Reels</option><option value="1:1">1:1 — Square</option><option value="4:5">4:5 — Portrait post</option><option value="3:2">3:2 — Landscape</option><option value="16:9">16:9 — Widescreen</option></select></div></div>
+<label class="field-label" for="extra">09 — Extra instructions <span class="optional">OPTIONAL</span></label><textarea id="extra" rows="2" placeholder="e.g. keep the face natural, no text, detailed background"></textarea>
+<div class="button-row"><button id="generateBtn" class="primary-btn">✦ Generate prompt</button><button id="resetBtn" class="secondary-btn">Reset</button></div>
+</div><aside class="tips-card"><span class="tip-icon">✧</span><h3>Little details make a big difference.</h3><p>Describe the subject clearly. Add lighting, camera angle, and background details to guide your image generator.</p><div class="tip-example"><span>QUICK TIP</span>For portraits, try <b>full-body shot</b> + <b>9:16</b> to leave more room around the subject.</div></aside></div>
+<div id="outputCard" class="output-card" hidden><div class="output-head"><div><span class="eyebrow">YOUR GENERATED RESULT</span><h3>Ready to create</h3></div><span class="ready-dot">● READY</span></div><div class="language-row"><button class="lang-btn active" data-lang="en">English</button><button class="lang-btn" data-lang="bn">বাংলা</button><button class="lang-btn" data-lang="negative">Negative prompt</button></div><pre id="promptOutput"></pre><div class="output-actions"><button id="copyBtn" class="primary-btn">▣ Copy prompt</button><button id="saveBtn" class="secondary-btn">♡ Save</button><button id="shareBtn" class="secondary-btn">↗ Share</button></div></div>
+</section>
+<section id="stylesPanel" class="panel" hidden><div class="section-head"><div><span class="eyebrow">FIND YOUR LOOK</span><h2>Explore all styles</h2><p>Browse the complete style library.</p></div></div><div class="search-wrap"><span>⌕</span><input id="styleSearch" placeholder="Search styles or commands..."></div><div id="categoryFilters" class="filter-row"></div><div id="styleGrid" class="style-grid"></div></section>
+<section id="savedPanel" class="panel" hidden><div class="section-head"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Favorite prompts</h2><p>Saved on this device.</p></div></div><div id="savedList" class="saved-list"></div></section>
+<section id="historyPanel" class="panel" hidden><div class="section-head"><div><span class="eyebrow">RECENT CREATIONS</span><h2>Prompt history</h2><p>Your latest generated prompts.</p></div><button id="clearHistory" class="text-btn">Clear history</button></div><div id="historyList" class="saved-list"></div></section>
+</main><footer><span class="brand-mark">✦</span> PROMPT STUDIO 100 <span>Made for your imagination · Free forever</span></footer>
+</div><div id="toast" class="toast" role="status"></div><script src="commands.js"></script><script src="app.js"></script>
+</body></html>
